@@ -218,32 +218,68 @@ def betraying_shadow():
     stamp(796, 560, 36, SHADOW, a)
     for cx, cy in [(682, 568), (710, 574), (778, 583), (806, 588)]:
         thick_line((cx, cy - 18), (cx - 6, cy + 16), 7, (245, 240, 225), a)
-    # the shadow cushion: pale torn slab the teeth are buried in
-    polygon([(505, 545), (625, 500), (682, 612), (562, 682), (500, 625)],
-            shade(SHADOW, 1.55), a)
-    polygon([(532, 562), (618, 528), (655, 605), (568, 655), (528, 615)],
-            shade(SHADOW, 1.35), a)
-    # torn flap dangling from the shadow's teeth
-    polygon([(588, 505), (640, 498), (632, 562), (602, 540), (585, 565)],
-            shade(SHADOW, 1.7), a)
-    # white teeth gripping the cushion corner + torn stuffing in the jaws
-    for tx in (580, 606, 632):
-        polygon([(tx, 462), (tx + 22, 466), (tx + 9, 504)], (250, 246, 235), a)
-    for tx in (592, 620):
-        polygon([(tx, 532), (tx + 22, 528), (tx + 10, 494)], (250, 246, 235), a)
-    for _ in range(16):
-        ellipse(rng.randrange(515, 665), rng.randrange(525, 665),
-                rng.randrange(16, 44), rng.randrange(11, 30),
-                shade(SHADOW, 1.8), 0.8)
+    # the shadow cushion: BIG bright slab clamped in the jaws, tilted as
+    # the shadow-dog shakes it. Light lavender-grey against the dark
+    # shadow and the cream wall, dark piping, inset seam and a centre
+    # button so it reads as a cushion at thumbnail size.
+    cush = [(472, 548), (560, 500), (662, 470), (712, 552),
+            (726, 642), (628, 700), (532, 712), (458, 638)]
+    polygon(cush, (172, 178, 212), a)
+    polygon([(500, 552), (575, 512), (648, 492), (688, 556),
+             (698, 630), (620, 676), (545, 684), (490, 626)],
+            (150, 157, 196), a)
+    for i in range(len(cush)):  # piping round the edge
+        thick_line(cush[i], cush[(i + 1) % len(cush)], 7, (82, 88, 118), a)
+    seam = [(516, 558), (582, 524), (638, 508), (672, 560),
+            (680, 622), (614, 660), (552, 666), (508, 620)]
+    for i in range(len(seam)):  # stitched inset seam, dashed
+        p, q = seam[i], seam[(i + 1) % len(seam)]
+        for s in range(7):
+            t = s / 7
+            stamp(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t,
+                  4, (96, 102, 134), a)
+    stamp(592, 588, 13, (96, 102, 134), a)      # centre button
+    stamp(592, 588, 6, (196, 200, 226), a)
+    # torn flap ripped open at the bite, dark lining showing, jagged edge
+    polygon([(560, 512), (655, 478), (648, 548), (620, 518), (600, 578),
+             (580, 532), (558, 566)], (104, 110, 146), a)
+    polygon([(578, 520), (632, 500), (626, 540), (606, 522), (592, 556)],
+            (76, 82, 112), a)
+    # stuffing exploding out of the tear: bright white clumps with a
+    # blue-grey shadow underlay so they pop off the cream wall
+    for cx, cy, r in [(596, 512, 40), (552, 486, 34), (640, 492, 30),
+                      (512, 452, 30), (470, 424, 24), (540, 540, 30),
+                      (492, 516, 26), (660, 532, 24), (448, 478, 20),
+                      (580, 446, 24), (624, 436, 18)]:
+        ellipse(cx + 5, cy + 9, r, r * 0.72, (158, 164, 196), 0.85)
+        ellipse(cx, cy, r, r * 0.74, (252, 249, 240), 0.97)
+        ellipse(cx - r * 0.3, cy - r * 0.28, r * 0.55, r * 0.4,
+                (255, 253, 247), 0.97)
     # stuffing spray bursting from the bite, arcing left and up
-    for ang, dist in [(-2.75, 230), (-2.35, 290), (-1.95, 240), (-3.05, 175),
-                      (-1.55, 185), (2.95, 150)]:
+    for ang, dist in [(-2.75, 250), (-2.35, 310), (-1.95, 260), (-3.05, 190),
+                      (-1.55, 200), (2.95, 165)]:
         for s in range(8):
             t = s / 7
-            fx = 555 + math.cos(ang) * dist * t
-            fy = 490 + math.sin(ang) * dist * t + 110 * t * t
-            r = 30 - 17 * t
-            ellipse(fx, fy, r, r * 0.75, shade(SHADOW, 1.75), 0.72)
+            fx = 575 + math.cos(ang) * dist * t
+            fy = 495 + math.sin(ang) * dist * t + 110 * t * t
+            r = 32 - 18 * t
+            ellipse(fx + 4, fy + 7, r, r * 0.72, (164, 170, 200), 0.8)
+            ellipse(fx, fy, r, r * 0.74, (252, 249, 240), 0.95)
+    # big white fangs gripping the cushion's top edge, each with a dark
+    # outline triangle behind it so it reads against the white stuffing
+    for tx in (562, 595, 628):
+        polygon([(tx - 5, 450), (tx + 31, 454), (tx + 12, 532)],
+                (58, 62, 84), a)
+        polygon([(tx, 452), (tx + 26, 456), (tx + 12, 524)],
+                (252, 248, 238), a)
+    for tx in (578, 612):
+        polygon([(tx - 5, 548), (tx + 31, 542), (tx + 13, 508)],
+                (58, 62, 84), a)
+        polygon([(tx, 546), (tx + 26, 540), (tx + 13, 514)],
+                (252, 248, 238), a)
+    # one last stuffing wad squeezed between the fangs
+    ellipse(606, 522, 30, 21, (252, 249, 240), 0.97)
+    ellipse(580, 534, 20, 14, (252, 249, 240), 0.97)
     # motion arcs around the thrashing head
     arc(660, 410, 145, 120, math.pi * 0.95, math.pi * 1.55, 7, SHADOW, 0.55)
     arc(660, 410, 180, 150, math.pi * 1.0, math.pi * 1.5, 6, SHADOW, 0.4)
@@ -257,15 +293,33 @@ def cushion_wreckage():
              TEAL)
     polygon([(70, 790), (240, 725), (300, 810), (275, 920), (95, 945), (55, 870)],
              TEAL_D)
-    # right skin
-    polygon([(685, 845), (790, 775), (845, 815), (905, 760), (990, 830),
-             (970, 965), (735, 980), (670, 905)], TEAL)
-    polygon([(720, 860), (800, 805), (845, 838), (895, 795), (950, 850),
-             (938, 935), (760, 948), (710, 895)], TEAL_D)
+    # right skin: a flat, wide, deflated cushion pancake slumped on the
+    # floor -- sagging top edge, no peaks, so it can never read as a roof
+    polygon([(642, 820), (712, 774), (828, 760), (938, 778), (986, 824),
+             (978, 922), (892, 950), (700, 946), (640, 878)], TEAL)
+    polygon([(678, 826), (732, 796), (828, 784), (922, 800), (952, 832),
+             (946, 906), (880, 924), (720, 920), (678, 862)], TEAL_D)
     # seams + piping + a dangling zipper
     curve([(48, 775), (245, 705), (322, 805)], 5, shade(TEAL, 1.35))
-    curve([(695, 850), (800, 785), (850, 822), (905, 770), (982, 838)],
+    curve([(650, 822), (720, 780), (830, 766), (936, 784), (980, 826)],
           5, shade(TEAL, 1.35))
+    # zipper running the width of the slumped skin: dark tape, pale
+    # teeth, and the pull tab hanging open at the right end
+    curve([(672, 852), (800, 842), (948, 850)], 7, shade(TEAL_D, 0.72))
+    for i in range(26):
+        zx = 682 + i * 10.2
+        zy = 851 - 9 * math.sin(i / 25 * math.pi)
+        stamp(zx, zy, 4, (216, 206, 182))
+    thick_line((952, 852), (972, 884), 6, (180, 170, 150))
+    ellipse(976, 894, 10, 14, (202, 192, 172))
+    # torn slit across the top with stuffing spilling out and over
+    polygon([(742, 802), (812, 786), (878, 798), (846, 820),
+             (800, 810), (766, 824)], shade(TEAL_D, 0.62))
+    fluff_clump(758, 792, 34)
+    fluff_clump(822, 780, 44)
+    fluff_clump(884, 796, 34)
+    fluff_clump(800, 818, 30)
+    fluff_clump(916, 834, 26)
     for i in range(9):
         stamp(300 - i * 4, 812 + i * 13, 5, (210, 200, 180))
     thick_line((262, 930), (240, 985), 6, (180, 170, 150))
@@ -274,8 +328,10 @@ def cushion_wreckage():
     for _ in range(700):
         x = rng.randrange(30, 990)
         y = rng.randrange(700, 980)
-        if 330 < x < 700:
+        if 330 < x < 640:
             continue
+        if x >= 640 and not (640 < x < 990 and 755 < y < 955):
+            continue  # keep weave on the slumped right skin, off the floor
         stroke(x, y, rng.uniform(-0.4, 0.4), rng.randrange(8, 22),
                shade(TEAL, rng.uniform(0.8, 1.25)), 2)
 
